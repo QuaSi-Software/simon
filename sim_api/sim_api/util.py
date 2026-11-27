@@ -327,7 +327,10 @@ def set_widget_types(susi_dict: dict) -> dict:
             param_dict["widget_type"] = widget_type_for_param(name, param_dict, medium_pattern)
 
     # set for general parameters
-    for sub_dict in ["economic", "emissions", "io_settings", "simulation"]:
+    for sub_dict in ["economic", "emissions", "io_settings", "simulation",
+                     "sensitivity_analysis", "refinement_optimisation", "parameter_variation",
+                     "parameter_study_parameter", "parameter_study_optimisation",
+                     "parameter_study"]:
         for name, param_dict in susi_dict["general"][sub_dict].items():
             param_dict["widget_type"] = widget_type_for_param(name, param_dict, medium_pattern)
 
