@@ -309,6 +309,9 @@
                     {
                         "heading": "Economic",
                         "index": 3,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -326,6 +329,9 @@
                     {
                         "heading": "Emissions",
                         "index": 4,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -387,6 +393,9 @@
                     {
                         "heading": "Economic",
                         "index": 2,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -404,6 +413,9 @@
                     {
                         "heading": "Emissions",
                         "index": 3,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -466,6 +478,9 @@
                     {
                         "heading": "Economic",
                         "index": 2,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -483,6 +498,9 @@
                     {
                         "heading": "Emissions",
                         "index": 3,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -545,6 +563,9 @@
                     {
                         "heading": "Economic",
                         "index": 3,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -568,6 +589,9 @@
                     {
                         "heading": "Emissions",
                         "index": 4,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -620,6 +644,9 @@
                     {
                         "heading": "Economic",
                         "index": 2,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_price",
                             "energy_price_profile_file_path",
@@ -647,6 +674,9 @@
                     {
                         "heading": "Emissions",
                         "index": 3,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_emissions_credits",
                             "energy_emissions_credits_profile_file_path",
@@ -698,6 +728,9 @@
                     {
                         "heading": "Economic",
                         "index": 2,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_price",
                             "energy_price_profile_file_path",
@@ -725,6 +758,9 @@
                     {
                         "heading": "Emissions",
                         "index": 3,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_emissions",
                             "energy_emissions_profile_file_path",
@@ -767,6 +803,9 @@
                     {
                         "heading": "Economic",
                         "index": 1,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_price",
                             "energy_price_profile_file_path",
@@ -790,6 +829,9 @@
                     {
                         "heading": "Emissions",
                         "index": 2,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_emissions_credits",
                             "energy_emissions_credits_profile_file_path",
@@ -832,6 +874,9 @@
                     {
                         "heading": "Economic",
                         "index": 1,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_price",
                             "energy_price_profile_file_path",
@@ -855,6 +900,9 @@
                     {
                         "heading": "Emissions",
                         "index": 2,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_emissions",
                             "energy_emissions_profile_file_path",
@@ -904,6 +952,9 @@
                     {
                         "heading": "Economic",
                         "index": 2,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -921,6 +972,9 @@
                     {
                         "heading": "Emissions",
                         "index": 3,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -970,6 +1024,9 @@
                     {
                         "heading": "Economic",
                         "index": 2,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_price",
                             "energy_price_profile_file_path",
@@ -993,6 +1050,9 @@
                     {
                         "heading": "Emissions",
                         "index": 3,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_emissions",
                             "energy_emissions_profile_file_path",
@@ -1102,6 +1162,9 @@
                     {
                         "heading": "Economic",
                         "index": 5,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1119,6 +1182,9 @@
                     {
                         "heading": "Emissions",
                         "index": 6,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -1208,6 +1274,9 @@
                     {
                         "heading": "Economic",
                         "index": 4,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1225,6 +1294,9 @@
                     {
                         "heading": "Emissions",
                         "index": 5,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -1261,6 +1333,9 @@
                     {
                         "heading": "Economic",
                         "index": 1,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_price",
                             "energy_price_profile_file_path",
@@ -1284,6 +1359,9 @@
                     {
                         "heading": "Emissions",
                         "index": 2,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_emissions",
                             "energy_emissions_profile_file_path",
@@ -1323,6 +1401,9 @@
                     {
                         "heading": "Economic",
                         "index": 1,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_price",
                             "energy_price_profile_file_path",
@@ -1346,6 +1427,9 @@
                     {
                         "heading": "Emissions",
                         "index": 2,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "constant_energy_emissions_credits",
                             "energy_emissions_credits_profile_file_path",
@@ -1425,6 +1509,9 @@
                     {
                         "heading": "Economic",
                         "index": 4,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1442,6 +1529,9 @@
                     {
                         "heading": "Emissions",
                         "index": 5,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -1479,6 +1569,9 @@
                     {
                         "heading": "Economic",
                         "index": 1,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1506,6 +1599,9 @@
                     {
                         "heading": "Emissions",
                         "index": 2,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -1602,6 +1698,9 @@
                     {
                         "heading": "Economic",
                         "index": 4,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1619,6 +1718,9 @@
                     {
                         "heading": "Emissions",
                         "index": 5,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -1688,6 +1790,9 @@
                     {
                         "heading": "Economic",
                         "index": 2,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1705,6 +1810,9 @@
                     {
                         "heading": "Emissions",
                         "index": 3,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -1739,6 +1847,9 @@
                     {
                         "heading": "Economic",
                         "index": 1,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1756,6 +1867,9 @@
                     {
                         "heading": "Emissions",
                         "index": 2,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -1799,6 +1913,9 @@
                     {
                         "heading": "Economic",
                         "index": 1,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1816,6 +1933,9 @@
                     {
                         "heading": "Emissions",
                         "index": 2,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",
@@ -1862,6 +1982,9 @@
                     {
                         "heading": "Economic",
                         "index": 2,
+                        "conditionals": [
+                            ["general.economic.calculate_economy", "is_true"]
+                        ],
                         "parameters": [
                             "capex_specific",
                             "capex_specific_scale",
@@ -1879,6 +2002,9 @@
                     {
                         "heading": "Emissions",
                         "index": 3,
+                        "conditionals": [
+                            ["general.emissions.calculate_emissions", "is_true"]
+                        ],
                         "parameters": [
                             "embodied_emissions_specific",
                             "embodied_emissions_specific_scale",

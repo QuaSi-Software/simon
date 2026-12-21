@@ -4,6 +4,9 @@ Lists changes to the code by version.
 ## SIMON Webapp
 The SIMON webapp provides the user interface for running simulations and uses the simulation API in the background.
 
+### Version 0.5.2
+* Fix missing output file out_aggregated.csv
+
 ### Version 0.5.1
 * Add date of last modification to result of NC file list endpoint
 * Make syncing to NextCloud in endpoint fetch_results optional.
@@ -90,6 +93,17 @@ The SIMON webapp provides the user interface for running simulations and uses th
 
 ## Simulation API
 The simulation API is used by the SIMON webapp internally and is only partially exposed outside of it. As its code is in the same repo it has its own changelog and versions for the python package. Changes that only affect the simulation API without changing any of the SIMON webapp code are not marked as changes in the webapp changelog and are listed here.
+
+### Version 0.4.2
+* Update to ReSiE v1.2.0
+* Changes to parameters API:
+  * Add conditionals on categories for economic and emissions component parameters
+  * Add attribute is_variable to all parameters denoting if that parameter can be varied in a parameter study
+  * Fix parameter study parameters not getting a widget type assigned
+  * Fix oudated names of parameters for output path specifications
+  * Move component-specific emissions and economic parameters into sub-dictionary for parameters
+* Fix missing output file out_aggregated.csv
+* Fix wrong logger type when calling ReSiE, which enables ReSiE to choose the log level dynamically
 
 ### Version 0.4.1
 * Update to ReSiE v1.1.0

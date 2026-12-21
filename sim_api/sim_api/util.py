@@ -29,6 +29,14 @@ WIDGET_TYPE_MAP = {
     "Integer": "INT",
 }
 
+VARIABLE_PARAM_TYPE = {
+    "Float64",
+    "Int64",
+    "UInt64",
+    "Union{Nothing, Float64}",
+    "Integer",
+}
+
 SINGLE_UAC_PARAMETERS = {
     "snk_uac", "src_uac", "target_uac", "storage_uac"
 }
@@ -206,7 +214,7 @@ def alias_config_file(run_id: str, alias_filename) -> tuple[bool,str]:
 
     # replace output filenames with fixed values
     config["io_settings"]["csv_output_file_path"] = "./out.csv"
-    config["io_settings"]["auxiliary_info_file"] = "./auxiliary_info.md"
+    config["io_settings"]["auxiliary_info_file_path"] = "./auxiliary_info.md"
     config["io_settings"]["output_plot_file_path"] = "./output_plot.html"
     config["io_settings"]["sankey_plot_file_path"] = "./output_sankey.html"
     config["io_settings"]["economic_plot_cashflows_file_path"] = "./economic_results_cashflows.html"
@@ -215,9 +223,9 @@ def alias_config_file(run_id: str, alias_filename) -> tuple[bool,str]:
     config["io_settings"]["emissions_plot_file_path"] = "./emissions_result.html"
     config["io_settings"]["emissions_csv_file_path"] = "./emissions_results.csv"
     config["io_settings"]["price_and_emission_profile_file_path"] = "./price_and_emissions_profiles.html"
-    config["io_settings"]["parameter_study_csv_path"] = "./parameter_study"
-    config["io_settings"]["parameter_study_plots_path"] = "./parameter_study_plots"
-    config["io_settings"]["auxiliary_plots_path"] = "./"
+    config["io_settings"]["parameter_study_csv_path_prefix"] = "./parameter_study"
+    config["io_settings"]["parameter_study_plots_path_prefix"] = "./parameter_study_plots"
+    config["io_settings"]["auxiliary_plots_directory"] = "./"
 
     # replace file names with their alias. this will remove any paths, making any
     # replacements relative to the base path
@@ -304,6 +312,15 @@ def widget_type_for_param(name: str, param_dict: dict, medium_pattern=None) -> s
     else:
         return "STRING" # fallback for unknown types
 
+def param_is_variable(name: str, param_dict: dict) -> bool:
+    """
+    Returns if the given parameter is variable based on its type.
+    """
+    if param_dict["type"] in VARIABLE_PARAM_TYPE:
+        return True
+    else:
+        return False # fallback for unknown types
+
 def set_widget_types(susi_dict: dict) -> dict:
     """
     Iterates through the given dict for SUSI parameters and sets the widget type for
@@ -327,10 +344,57 @@ def set_widget_types(susi_dict: dict) -> dict:
             param_dict["widget_type"] = widget_type_for_param(name, param_dict, medium_pattern)
 
     # set for general parameters
-    for sub_dict in ["economic", "emissions", "io_settings", "simulation"]:
+    for sub_dict in ["economic", "emissions", "io_settings", "simulation",
+                     "sensitivity_analysis", "refinement_optimisation", "parameter_variation",
+                     "parameter_study_parameter", "parameter_study_optimisation",
+                     "parameter_study"]:
         for name, param_dict in susi_dict["general"][sub_dict].items():
             param_dict["widget_type"] = widget_type_for_param(name, param_dict, medium_pattern)
 
+    return susi_dict
+
+def set_variable_flag(susi_dict: dict) -> dict:
+    """
+    Iterates through the given dict for SUSI parameters and for each parameter sets if that
+    parameter can be varied in a parameter study. This is mostly based on the type it has,
+    as currently only float and integer parameters can be varied.
+    """
+    # set for component parameters
+    for type_dict in susi_dict["components"]["types"].values():
+        for sub_dict in ["economic", "emissions", "parameters"]:
+            for name, param_dict in type_dict[sub_dict].items():
+                param_dict["is_variable"] = param_is_variable(name, param_dict)
+
+    # set for control parameters
+    for name, param_dict in susi_dict["components"]["control"].items():
+        param_dict["is_variable"] = param_is_variable(name, param_dict)
+
+    # set for control modules' parameters
+    for module_dict in susi_dict["components"]["control_modules"].values():
+        for name, param_dict in module_dict.items():
+            param_dict["is_variable"] = param_is_variable(name, param_dict)
+
+    # set for general economic/emissions parameters
+    for sub_dict in ["economic", "emissions"]:
+        for name, param_dict in susi_dict["general"][sub_dict].items():
+            param_dict["is_variable"] = param_is_variable(name, param_dict)
+
+    # other general categories cannot be varied
+    for sub_dict in ["io_settings", "simulation", "sensitivity_analysis",
+                     "refinement_optimisation", "parameter_variation",
+                     "parameter_study_parameter", "parameter_study_optimisation",
+                     "parameter_study"]:
+        for name, param_dict in susi_dict["general"][sub_dict].items():
+            param_dict["is_variable"] = False
+
+    return susi_dict
+
+def merge_economic_emissions(susi_dict: dict) -> dict:
+    for type_dict in susi_dict["components"]["types"].values():
+        deep_merge_write(type_dict["parameters"], type_dict["economic"])
+        deep_merge_write(type_dict["parameters"], type_dict["emissions"])
+        del type_dict["economic"]
+        del type_dict["emissions"]
     return susi_dict
 
 def format_parameters_susi(base_dict: dict) -> dict:
@@ -339,6 +403,9 @@ def format_parameters_susi(base_dict: dict) -> dict:
 
     # determine widget types
     susi_dict = set_widget_types(susi_dict)
+
+    # set variable flag
+    susi_dict = set_variable_flag(susi_dict)
 
     # find most recent version of "patch file" with additional attributes
     version_str = read_resie_version()
@@ -372,6 +439,9 @@ def format_parameters_susi(base_dict: dict) -> dict:
     with open(file_path, "r", encoding="utf-8") as fp:
         content = json.load(fp)
         susi_dict = deep_merge_write(susi_dict, content)
+
+    # merge component-specific economic and emissions parameters into normal ones
+    merge_economic_emissions(susi_dict)
 
     # add ReSiE version
     susi_dict["resie_version"] = version_str
