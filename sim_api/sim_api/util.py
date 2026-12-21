@@ -389,6 +389,14 @@ def set_variable_flag(susi_dict: dict) -> dict:
 
     return susi_dict
 
+def merge_economic_emissions(susi_dict: dict) -> dict:
+    for type_dict in susi_dict["components"]["types"].values():
+        deep_merge_write(type_dict["parameters"], type_dict["economic"])
+        deep_merge_write(type_dict["parameters"], type_dict["emissions"])
+        del type_dict["economic"]
+        del type_dict["emissions"]
+    return susi_dict
+
 def format_parameters_susi(base_dict: dict) -> dict:
     """Formats the given parameters definition dictionary for the `susi` format."""
     susi_dict = deepcopy(base_dict)
@@ -431,6 +439,9 @@ def format_parameters_susi(base_dict: dict) -> dict:
     with open(file_path, "r", encoding="utf-8") as fp:
         content = json.load(fp)
         susi_dict = deep_merge_write(susi_dict, content)
+
+    # merge component-specific economic and emissions parameters into normal ones
+    merge_economic_emissions(susi_dict)
 
     # add ReSiE version
     susi_dict["resie_version"] = version_str
